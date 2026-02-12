@@ -1,1 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dla Ciebie ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+input {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: white;
+    color: #ff4e8a;
+}
+
+#no {
+    background: #ff1f5a;
+    color: white;
+    position: absolute;
+}
+
+#content {
+    display: none;
+    padding: 20px;
+}
+
+.heart {
+    position: absolute;
+    color: pink;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="login">
+    <h2>Podaj hasło 💌</h2>
+    <input type="password" id="password" placeholder="Hasło">
+    <br>
+    <button onclick="checkPassword()">Wejdź</button>
+</div>
+
+<div id="content">
+    <h1>Kochana ZMIEŃ_IMIĘ ❤️</h1> <!-- TU WPISZ JEJ IMIĘ -->
+
+    <p>
+        Tutaj wstaw swoje wyznanie... <br><br>
+        Możesz napisać jak bardzo ją kochasz,<br>
+        co w niej uwielbiasz,<br>
+        ile dla Ciebie znaczy 💘
+    </p>
+
+    <h2>Czy zostaniesz moją Walentynką? 💞</h2>
+    <button id="yes" onclick="alert('Wiedziałem 😎❤️')">Tak</button>
+    <button id="no">Nie</button>
+</div>
+
+<script>
+var correctPassword = "TUTAJ_HASŁO"; // TU WPISZ HASŁO
+
+function checkPassword() {
+    var enteredPassword = document.getElementById("password").value;
+    if (enteredPassword === correctPassword) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        startHearts();
+    } else {
+        alert("Złe hasło 😢");
+    }
+}
+
+function startHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+var noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.top = Math.random() * 80 + "vh";
+    noBtn.style.left = Math.random() * 80 + "vw";
+});
+</script>
+
+</body>
+</html>
 
